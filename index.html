@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f0f2f5;
+            text-align: center;
+        }
+
+        .box, .dashboard {
+            background: white;
+            padding: 25px;
+            margin: 100px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .dashboard {
+            display: none;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .card {
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .c1 { background: #ff6b6b; }
+        .c2 { background: #4ecdc4; }
+        .c3 { background: #5f27cd; }
+        .c4 { background: #feca57; color: black; }
+
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div class="box" id="loginBox">
+        <h1>Student Portal</h1>
+        <input id="user" placeholder="Username"><br>
+        <input id="pass" type="password" placeholder="Password"><br><br>
+        <button onclick="login()">Login</button>
+        <p id="msg"></p>
+    </div>
+
+    <!-- COLORFUL DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+        <h2>🎉 Welcome!</h2>
+
+        <div class="card c1">📚 Subjects</div>
+        <div class="card c2">📝 Assignments</div>
+        <div class="card c3">📊 Grades</div>
+        <div class="card c4">📅 Schedule</div>
+
+        <br>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        function login() {
+            let user = document.getElementById("user").value;
+            let pass = document.getElementById("pass").value;
+
+            if(user === "" || pass === ""){
+                document.getElementById("msg").innerText = "Enter login details!";
+            } else {
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+            }
+        }
+
+        function logout() {
+            document.getElementById("dashboard").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
